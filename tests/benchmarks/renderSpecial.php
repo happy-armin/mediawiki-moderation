@@ -51,21 +51,9 @@ class BenchmarkRenderSpecial extends ModerationBenchmark {
 	}
 
 	public function doActualWork( $i ) {
-		/* Render Special:Moderation */
-		global $wgContLang;
-
-		$page = SpecialPageFactory::getPage( 'Moderation' );
-
-		$context = new RequestContext;
-		$context->setRequest( new FauxRequest( [
+		$this->runSpecialModeration( [
 			'limit' => $this->getNumberOfEntries()
-		] ) );
-		$context->setLanguage( $wgContLang );
-		$context->setTitle( $this->getTestTitle( $i ) );
-		$context->setUser( $this->getUser() );
-
-		$page->setContext( $context );
-		$page->execute( '' );
+		] );
 	}
 }
 
