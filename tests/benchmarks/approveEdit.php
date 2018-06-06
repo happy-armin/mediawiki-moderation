@@ -39,19 +39,10 @@ class BenchmarkApproveEdit extends ModerationBenchmark {
 	public function beforeBenchmark( $numberOfLoops ) {
 		/* Prepopulate 'moderation' table */
 		for ( $i = 0; $i <= $this->getDefaultLoops(); $i ++ ) {
-			$this->fastQueue( $this->getTestTitle( $i ) );
+			$this->ids[] = $this->fastQueue( $this->getTestTitle( $i ) );
 		}
 
 		$this->getUser()->addGroup( 'moderator' );
-
-		$dbw = wfGetDB( DB_MASTER );
-		$this->ids = $dbw->selectFieldValues(
-			'moderation',
-			'mod_id',
-			'',
-			__METHOD__,
-			[ 'ORDER BY' => 'mod_timestamp DESC' ]
-		);
 	}
 
 	public function doActualWork( $i ) {
