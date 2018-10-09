@@ -22,7 +22,7 @@
 
 require_once __DIR__ . "/framework/ModerationTestsuite.php";
 
-class ModerationPermissionsTest extends MediaWikiTestCase {
+class ModerationPermissionsTest extends ModerationTestCase {
 	public function testPermissions() {
 		$t = new ModerationTestsuite();
 
