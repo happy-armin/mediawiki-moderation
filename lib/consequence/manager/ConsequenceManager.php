@@ -24,6 +24,6 @@ namespace MediaWiki\Moderation;
 
 class ConsequenceManager implements IConsequenceManager {
 	public function add( IConsequence $consequence ) {
-		$consequence->run();
+		return $consequence->run();
 	}
 }
