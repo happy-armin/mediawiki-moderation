@@ -39,6 +39,7 @@ class QueueEditConsequenceTest extends MediaWikiTestCase {
 
 	/**
 	 * Check the secondary consequences of running QueueEditConsequence.
+	 * @covers MediaWiki\Moderation\QueueEditConsequence
 	 * @covers ModerationNewChange::sendNotificationEmail
 	 * @dataProvider dataProviderQueueEdit
 	 *
