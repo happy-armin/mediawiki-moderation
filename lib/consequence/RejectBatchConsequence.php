@@ -18,6 +18,8 @@
 /**
  * @file
  * Consequence that marks several pending changes as rejected.
+ *
+ * @deprecated Replaced with RejectAllConsequence.
  */
 
 namespace MediaWiki\Moderation;
